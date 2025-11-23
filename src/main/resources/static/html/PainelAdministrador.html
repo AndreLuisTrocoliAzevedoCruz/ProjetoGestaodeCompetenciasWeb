@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Mapeamento de Competências</title>
+    <link rel="stylesheet" href="../css/painel-admin.css">
+</head>
+<body>
+<div class="container">
+    <h1>🏢 Sistema de Mapeamento de Competências</h1>
+
+    <!-- BOTÃO DE ANÁLISE ADICIONADO AQUI -->
+    <div style="text-align: right; margin-bottom: 1rem;">
+        <a href="../html/analise.html" class="btn-secondary" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+            📊Análise de Dados
+        </a>
+    </div>
+
+    <!-- Formulário de Cadastro -->
+    <div class="form-section">
+        <h2>📝 Cadastrar Colaborador</h2>
+        <form id="colaboradorForm">
+            <input type="hidden" id="editId">
+
+            <div class="form-group">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" required>
+            </div>
+
+            <div class="form-group">
+                <label for="idade">Idade:</label>
+                <input type="number" id="idade" min="18" required>
+            </div>
+
+            <div class="form-group">
+                <label for="salario">Salário (R$):</label>
+                <input type="number" id="salario" step="0.01" min="0" required>
+            </div>
+
+            <!-- NOVOS CAMPOS - SETOR E LOCAL -->
+            <div class="form-group">
+                <label for="setor">Setor:</label>
+                <select id="setor" required>
+                    <option value="">Selecione um setor</option>
+                    <option value="Marketing">📊 Marketing</option>
+                    <option value="TI">💻 TI</option>
+                    <option value="RH">👥 RH</option>
+                    <option value="Vendas">💰 Vendas</option>
+                    <option value="Produção">🏭 Produção</option>
+                    <option value="Logística">📦 Logística</option>
+                    <option value="Design">🎨 Design</option>
+                    <option value="Administrativo">👨‍💼 Administrativo</option>
+                    <option value="Financeiro">💳 Financeiro</option>
+                    <option value="Atendimento">📞 Atendimento</option>
+                    <option value="Operações">⚙️ Operações</option>
+                    <option value="Qualidade">✅ Qualidade</option>
+                    <option value="Outro">🔧 Outro</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="localTrabalho">Local de Trabalho:</label>
+                <input type="text" id="localTrabalho" required placeholder="Ex: Loja X Salvador Shopping, Matriz Centro">
+            </div>
+
+            <div class="form-group">
+                <label for="competenciaTipo">Competência:</label>
+                <input type="text" id="competenciaTipo" placeholder="Ex: Java, Python, React">
+            </div>
+
+            <div class="form-group">
+                <label for="competenciaNivel">Nível:</label>
+                <select id="competenciaNivel">
+                    <option value="D">D - Iniciante</option>
+                    <option value="C">C - Básico</option>
+                    <option value="B">B - Intermediário</option>
+                    <option value="A">A - Avançado</option>
+                    <option value="S">S - Especialista</option>
+                </select>
+            </div>
+
+            <button type="button" onclick="adicionarCompetencia()">➕ Adicionar Competência</button>
+
+            <div id="listaCompetencias"></div>
+
+            <div class="form-buttons">
+                <button type="submit" id="btnSalvar">💾 Salvar Colaborador</button>
+                <button type="button" onclick="cancelarEdicao()" id="btnCancelar" style="display:none;">❌ Cancelar</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Lista de Colaboradores -->
+    <div class="list-section">
+        <h2>👥 Colaboradores Cadastrados</h2>
+        <button onclick="carregarColaboradores()">🔄 Atualizar Lista</button>
+        <div id="listaColaboradores"></div>
+    </div>
+</div>
+
+<script src="../js/painel-admin.js"></script>
+</body>
+</html>

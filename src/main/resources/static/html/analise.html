@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise de Competências - Sistema</title>
+    <link rel="stylesheet" href="../css/analise.css">
+</head>
+<body>
+<div class="analise-container">
+    <!-- Header -->
+    <header class="analise-header">
+        <div class="header-content">
+            <h1>📊 Análise de Competências</h1>
+            <p>Filtre e analise seus colaboradores de forma inteligente</p>
+        </div>
+        <nav class="header-actions">
+            <a href="/paineladministrador" class="btn-secondary">⚙️ Voltar ao Painel</a>
+        </nav>
+    </header>
+
+    <!-- Barra de Busca Rápida -->
+    <section class="search-section">
+        <div class="search-container">
+            <div class="search-input">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="buscaRapida" placeholder="Buscar por nome, competência, usuário...">
+            </div>
+            <button class="btn-filtros" onclick="toggleFiltrosAvancados()">
+                🎛️ Filtros Avançados
+            </button>
+        </div>
+    </section>
+
+    <!-- Métricas Rápidas -->
+    <section class="metrics-section">
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-icon">👥</div>
+                <div class="metric-info">
+                    <span class="metric-value" id="totalColaboradores">45</span>
+                    <span class="metric-label">Total de Colaboradores</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">🏢</div>
+                <div class="metric-info">
+                    <span class="metric-value" id="setorPrincipal">TI</span>
+                    <span class="metric-label">Setor Mais Comum</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">📍</div>
+                <div class="metric-info">
+                    <span class="metric-value" id="localPrincipal">SSA Shop</span>
+                    <span class="metric-label">Local Principal</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-icon">🎯</div>
+                <div class="metric-info">
+                    <span class="metric-value" id="competenciaTop">Java</span>
+                    <span class="metric-label">Competência Top</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Análise Profunda - NOVA VERSÃO -->
+    <section class="analise-profunda-section">
+        <div class="analise-header">
+            <h3>🔍 Análise Estratégica Avançada</h3>
+            <div class="analise-buttons">
+                <button class="btn-analise active" onclick="mostrarAnalise('orcamento')">
+                    <span class="btn-icon">💰</span>
+                    Análise Orçamentária
+                </button>
+                <button class="btn-analise" onclick="mostrarAnalise('competencias')">
+                    <span class="btn-icon">🎯</span>
+                    Análise de Competências
+                </button>
+                <button class="btn-analise" onclick="mostrarAnalise('equipe')">
+                    <span class="btn-icon">👥</span>
+                    Perfil da Equipe
+                </button>
+            </div>
+
+        <!-- Conteúdo das Análises -->
+        <div class="analise-content">
+
+            <!-- Análise Orçamentária -->
+            <div class="analise-tab" id="analiseOrcamento">
+                <div class="analise-config">
+                    <h4>💰 Configurar Análise Orçamentária</h4>
+                    <div class="config-simple">
+                        <div class="config-item">
+                            <label>Orçamento Mensal Máximo (R$):</label>
+                            <input type="number" id="orcamentoMaximo" placeholder="Ex: 50000" min="0">
+                        </div>
+                        <button class="btn-primary" onclick="realizarAnaliseOrcamento()">
+                            🎯 Calcular Situação Orçamentária
+                        </button>
+                    </div>
+                </div>
+
+                <div class="resultados-analise" id="resultadosOrcamento">
+                    <div class="empty-analise">
+                        <span class="empty-icon">💰</span>
+                        <h4>Configure o orçamento para ver a análise</h4>
+                        <p>Descubra se sua equipe está dentro do orçamento planejado</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Análise de Competências -->
+            <div class="analise-tab" id="analiseCompetencias" style="display: none;">
+                <div class="analise-config">
+                    <h4>🎯 Configurar Análise de Competências</h4>
+                    <div class="config-grid">
+                        <div class="config-item">
+                            <label>Competências Exigidas:</label>
+                            <input type="text" id="competenciasExigidas" placeholder="Ex: Java, Gestão, Vendas">
+                            <small>Separe por vírgula</small>
+                        </div>
+                        <div class="config-item">
+                            <label>Nível Mínimo Exigido:</label>
+                            <select id="nivelMinimo">
+                                <option value="D">D - Iniciante</option>
+                                <option value="C">C - Básico</option>
+                                <option value="B" selected>B - Intermediário</option>
+                                <option value="A">A - Avançado</option>
+                                <option value="S">S - Especialista</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="realizarAnaliseCompetencias()">
+                        🎯 Analisar Competências
+                    </button>
+                </div>
+
+                <div class="resultados-analise" id="resultadosCompetencias">
+                    <div class="empty-analise">
+                        <span class="empty-icon">🎯</span>
+                        <h4>Configure as competências para ver a análise</h4>
+                        <p>Identifique gaps e pontos fortes na sua equipe</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Perfil da Equipe -->
+            <div class="analise-tab" id="analiseEquipe" style="display: none;">
+                <div class="analise-config">
+                    <h4>👥 Análise do Perfil da Equipe</h4>
+                    <p>Análise automática baseada nos filtros aplicados</p>
+                    <button class="btn-primary" onclick="realizarAnaliseEquipe()">
+                        📊 Gerar Perfil da Equipe
+                    </button>
+                </div>
+
+                <div class="resultados-analise" id="resultadosEquipe">
+                    <div class="empty-analise">
+                        <span class="empty-icon">👥</span>
+                        <h4>Clique para gerar o perfil da equipe</h4>
+                        <p>Veja métricas detalhadas do grupo selecionado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conteúdo Principal -->
+    <main class="analise-main">
+        <!-- Painel de Filtros (Sidebar) -->
+        <aside class="filtros-sidebar" id="filtrosSidebar">
+            <div class="filtros-header">
+                <h3>🎛️ Filtros Avançados</h3>
+                <button class="btn-close" onclick="toggleFiltrosAvancados()">×</button>
+            </div>
+
+            <div class="filtros-content">
+                <!-- Filtro por Setor -->
+                <div class="filtro-group">
+                    <label class="filtro-label">🏢 Setor</label>
+                    <select id="filtroSetor" class="filtro-select" multiple>
+                        <option value="Marketing">📊 Marketing</option>
+                        <option value="TI">💻 TI</option>
+                        <option value="RH">👥 RH</option>
+                        <option value="Vendas">💰 Vendas</option>
+                        <option value="Produção">🏭 Produção</option>
+                        <option value="Logística">📦 Logística</option>
+                        <option value="Design">🎨 Design</option>
+                        <option value="Administrativo">👨‍💼 Administrativo</option>
+                        <option value="Financeiro">💳 Financeiro</option>
+                        <option value="Atendimento">📞 Atendimento</option>
+                        <option value="Operações">⚙️ Operações</option>
+                        <option value="Qualidade">✅ Qualidade</option>
+                        <option value="Outro">🔧 Outro</option>
+                    </select>
+                    <small>Segure Ctrl para selecionar múltiplos</small>
+                </div>
+
+                <!-- Filtro por Local -->
+                <div class="filtro-group">
+                    <label class="filtro-label">📍 Local de Trabalho</label>
+                    <input type="text" id="filtroLocal" class="filtro-input" placeholder="Ex: Salvador Shopping, Matriz">
+                    <small>Busca parcial no nome do local</small>
+                </div>
+
+                <!-- Filtro por Competência -->
+                <div class="filtro-group">
+                    <label class="filtro-label">🎯 Competência</label>
+                    <input type="text" id="filtroCompetencia" class="filtro-input" placeholder="Ex: Java, React, Vendas">
+                </div>
+
+                <!-- Filtro por Nível -->
+                <div class="filtro-group">
+                    <label class="filtro-label">📈 Nível</label>
+                    <select id="filtroNivel" class="filtro-select">
+                        <option value="">Todos os níveis</option>
+                        <option value="D">D - Iniciante</option>
+                        <option value="C">C - Básico</option>
+                        <option value="B">B - Intermediário</option>
+                        <option value="A">A - Avançado</option>
+                        <option value="S">S - Especialista</option>
+                    </select>
+                </div>
+
+                <!-- Filtro por Salário -->
+                <div class="filtro-group">
+                    <label class="filtro-label">💰 Faixa Salarial</label>
+                    <select id="filtroSalario" class="filtro-select">
+                        <option value="">Todos os salários</option>
+                        <option value="3000-4000">R$ 3.000 - 4.000</option>
+                        <option value="4001-5000">R$ 4.001 - 5.000</option>
+                        <option value="5001-6000">R$ 5.001 - 6.000</option>
+                        <option value="6001+">Acima de R$ 6.000</option>
+                    </select>
+                </div>
+
+                <!-- Filtro por Status -->
+                <div class="filtro-group">
+                    <label class="filtro-label">✅ Status</label>
+                    <select id="filtroStatus" class="filtro-select">
+                        <option value="">Todos</option>
+                        <option value="true">Ativos</option>
+                        <option value="false">Inativos</option>
+                    </select>
+                </div>
+
+                <!-- Ações dos Filtros -->
+                <div class="filtro-actions">
+                    <button class="btn-primary" onclick="aplicarFiltros()">
+                        🔍 Aplicar Filtros
+                    </button>
+                    <button class="btn-secondary" onclick="limparFiltros()">
+                        🗑️ Limpar Tudo
+                    </button>
+                </div>
+
+                <!-- Filtros Ativos -->
+                <div class="filtros-ativos" id="filtrosAtivos">
+                    <h4>📍 Filtros Ativos:</h4>
+                    <div id="listaFiltrosAtivos">
+                        <span class="filtro-vazio">Nenhum filtro aplicado</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Área de Resultados -->
+        <section class="resultados-section">
+            <div class="resultados-header">
+                <div class="resultados-info">
+                    <h3>👥 Colaboradores Encontrados</h3>
+                    <span class="contador-resultados" id="contadorResultados">
+                        Mostrando 45 de 45 colaboradores
+                    </span>
+                </div>
+                <div class="resultados-actions">
+                    <button class="btn-exportar" onclick="exportarResultados()">
+                        📤 Exportar CSV
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lista de Resultados -->
+            <div class="resultados-grid" id="resultadosGrid">
+                <!-- Cards serão inseridos aqui via JavaScript -->
+                <div class="loading-resultados">
+                    <div class="loading-spinner">⏳</div>
+                    <p>Carregando colaboradores...</p>
+                </div>
+            </div>
+
+            <!-- Mensagem de nenhum resultado -->
+            <div class="sem-resultados" id="semResultados" style="display: none;">
+                <div class="empty-state">
+                    <span class="empty-icon">🔍</span>
+                    <h3>Nenhum colaborador encontrado</h3>
+                    <p>Tente ajustar os filtros ou termos da busca</p>
+                    <button class="btn-primary" onclick="limparFiltros()">
+                        🗑️ Limpar Filtros
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../js/analise.js"></script>
+</body>
+</html>

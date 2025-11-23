@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login do Funcionário - Sistema de Competências</title>
+    <link rel="stylesheet" href="../css/login-funcionario.css">
+</head>
+<body>
+<div class="login-wrapper">
+    <!-- Sidebar com informações -->
+    <div class="login-sidebar">
+        <div class="sidebar-content">
+            <div class="logo">
+                <span class="logo-icon">🏢</span>
+                <h1>Sistema de Competências</h1>
+            </div>
+
+            <div class="welcome-message">
+                <h2>Bem-vindo de volta!</h2>
+                <p>Acesse seu portal pessoal para visualizar suas competências, dados cadastrais e muito mais.</p>
+            </div>
+
+            <div class="features-list">
+                <div class="feature-item">
+                    <span class="feature-icon">📊</span>
+                    <span>Visualize suas competências</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">👤</span>
+                    <span>Acesse seus dados</span>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-icon">🔒</span>
+                    <span>Área segura e privada</span>
+                </div>
+            </div>
+
+            <div class="support-info">
+                <p><strong>Precisa de ajuda?</strong><br>
+                    Entre em contato com o RH: <br>
+                    <span class="contact-info">rh@empresa.com | (11) 9999-9999</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Área de Login -->
+    <div class="login-main">
+        <div class="login-container">
+            <div class="login-header">
+                <a href="/static" class="back-button">
+                    ← Voltar ao Menu
+                </a>
+                <h2>Login do Funcionário</h2>
+                <p>Digite suas credenciais para acessar</p>
+            </div>
+
+            <form id="loginForm" class="login-form">
+                <div class="input-group">
+                    <label for="usuario">
+                        <span class="label-icon">👤</span>
+                        Usuário
+                    </label>
+                    <input
+                            type="text"
+                            id="usuario"
+                            required
+                            placeholder="Ex: user001"
+                            class="modern-input"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="senha">
+                        <span class="label-icon">🔒</span>
+                        Senha
+                    </label>
+                    <input
+                            type="password"
+                            id="senha"
+                            required
+                            placeholder="Digite sua senha de 5 dígitos"
+                            class="modern-input"
+                    >
+                </div>
+
+                <button type="submit" class="login-button">
+                    <span class="button-icon">🚀</span>
+                    Entrar no Sistema
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <div class="security-notice">
+                    <span class="security-icon">🛡️</span>
+                    <span>Seus dados estão protegidos</span>
+                </div>
+
+                <div class="credential-info">
+                    <details>
+                        <summary>Como obter minhas credenciais?</summary>
+                        <p>Seu usuário e senha são gerados automaticamente quando seu cadastro é realizado pelo administrador do sistema.</p>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="../js/login-funcionario.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portal - Sistema de Competências</title>
+    <link rel="stylesheet" href="../css/portal-funcionario.css">
+</head>
+<body>
+<div class="portal-container">
+    <!-- Header -->
+    <header class="portal-header">
+        <div class="header-content">
+            <div class="user-welcome">
+                <h1>👋 Bem-vindo, <span id="userName">[Carregando...]</span>!</h1>
+                <p>Seu portal de informações e desenvolvimento</p>
+            </div>
+            <div class="header-actions">
+                <button id="logoutBtn" class="logout-button">
+                    🚪 Sair
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="portal-main">
+        <!-- Card de Dados Pessoais -->
+        <section class="info-card">
+            <div class="card-header">
+                <span class="card-icon">👤</span>
+                <h2>Meus Dados</h2>
+            </div>
+            <div class="card-content">
+                <div class="data-grid">
+                    <div class="data-item">
+                        <label>Nome Completo</label>
+                        <span id="userFullName" class="data-value">-</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Idade</label>
+                        <span id="userAge" class="data-value">-</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Salário</label>
+                        <span id="userSalary" class="data-value">-</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Setor</label>
+                        <span id="userSetor" class="data-value">-</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Local de Trabalho</label>
+                        <span id="userLocal" class="data-value">-</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Usuário</label>
+                        <span id="userUsername" class="data-value">-</span>
+                    </div>
+                    <div class="data-item">
+                        <label>Status</label>
+                        <span id="userStatus" class="status-active">✅ Ativo</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Card de Competências -->
+        <section class="info-card">
+            <div class="card-header">
+                <span class="card-icon">📊</span>
+                <h2>Minhas Competências</h2>
+            </div>
+            <div class="card-content">
+                <div id="competenciasList" class="competencias-grid">
+                    <div class="loading">Carregando competências...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Card E-Learn (AGORA ATIVO) -->
+        <section class="info-card">
+            <div class="card-header">
+                <span class="card-icon">🎓</span>
+                <h2>Plataforma E-Learn</h2>
+                <span class="badge">NOVO</span>
+            </div>
+            <div class="card-content">
+                <p>Desenvolva suas competências com nossa plataforma de cursos online! Ganhe certificados e evolua na carreira.</p>
+                <div style="margin: 1.5rem 0;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.8rem;">
+                        <span style="color: #27ae60;">✅</span>
+                        <span style="font-size: 0.9rem;">5 cursos disponíveis</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.8rem;">
+                        <span style="color: #3498db;">🎯</span>
+                        <span style="font-size: 0.9rem;">Ganhe competências automaticamente</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="color: #9b59b6;">📜</span>
+                        <span style="font-size: 0.9rem;">Certificados digitais</span>
+                    </div>
+                </div>
+                <a href="/elearn" class="btn-primary" style="margin-top: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+                    🚀 Acessar E-Learn
+                </a>
+            </div>
+        </section>
+
+        <!-- Card de Alterar Senha -->
+        <section class="info-card">
+            <div class="card-header">
+                <span class="card-icon">🔐</span>
+                <h2>Alterar Senha</h2>
+            </div>
+            <div class="card-content">
+                <form id="changePasswordForm" class="password-form">
+                    <div class="form-group">
+                        <label for="currentPassword">Senha Atual</label>
+                        <input type="password" id="currentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">Nova Senha (5 dígitos)</label>
+                        <input type="password" id="newPassword" maxlength="5" pattern="[0-9]{5}" required>
+                        <small>Digite apenas números (ex: 12345)</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirmar Nova Senha</label>
+                        <input type="password" id="confirmPassword" maxlength="5" pattern="[0-9]{5}" required>
+                    </div>
+                    <button type="submit" class="btn-primary">🔄 Alterar Senha</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="info-card">
+            <div class="card-header">
+                <span class="card-icon">💬</span>
+                <h2>Portal de Comunicação</h2>
+                <span class="badge">NOVO</span>
+            </div>
+            <div class="card-content">
+                <p>Converse com colegas, peça ajuda e participe das discussões!</p>
+
+                <div class="comunicacao-features">
+                    <div class="feature-item">
+                        <span class="feature-icon">💬</span>
+                        <div class="feature-info">
+                            <strong>Chat em Tempo Real</strong>
+                            <small>Converse com colegas de todos os setores</small>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">🆘</span>
+                        <div class="feature-info">
+                            <strong>Sistema de Ajuda</strong>
+                            <small>Solicite suporte técnico e tire dúvidas</small>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">📢</span>
+                        <div class="feature-info">
+                            <strong>Mural de Avisos</strong>
+                            <small>Fique por dentro dos comunicados</small>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">💭</span>
+                        <div class="feature-info">
+                            <strong>Fórum de Discussões</strong>
+                            <small>Compartilhe conhecimento e ideias</small>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btnAcessarComunicacao" class="btn-primary" style="margin-top: 1.5rem; width: 100%;">
+                    <span class="btn-icon">🚀</span>
+                    Acessar Portal de Comunicação
+                </button>
+            </div>
+        </section>
+
+        <!-- Card de Suporte -->
+        <section class="info-card">
+            <div class="card-header">
+                <span class="card-icon">💼</span>
+                <h2>Suporte e Ajuda</h2>
+            </div>
+            <div class="card-content">
+                <div class="data-grid">
+                    <div class="data-item">
+                        <label>📞 RH</label>
+                        <span class="data-value">rh@empresa.com</span>
+                    </div>
+                    <div class="data-item">
+                        <label>🛠️ Suporte Técnico</label>
+                        <span class="data-value">suporte@empresa.com</span>
+                    </div>
+                    <div class="data-item">
+                        <label>📋 Manual do Sistema</label>
+                        <span class="data-value">
+                            <a href="#" style="color: #667eea; text-decoration: none;">📥 Download</a>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="portal-footer">
+        <p>© 2024 Sistema de Competências - Sua jornada de desenvolvimento</p>
+    </footer>
+</div>
+
+<script src="../js/portal-funcionario.js"></script>
+</body>
+</html>

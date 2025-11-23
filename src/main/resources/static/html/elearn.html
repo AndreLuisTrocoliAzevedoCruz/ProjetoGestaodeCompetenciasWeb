@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma E-Learn - Sistema de Competências</title>
+    <link rel="stylesheet" href="../css/elearn.css">
+</head>
+<body>
+<div class="elearn-container">
+    <!-- Header -->
+    <header class="elearn-header">
+        <div class="header-content">
+            <h1>🎓 Plataforma E-Learn</h1>
+            <p>Desenvolva suas competências e evolua na carreira</p>
+        </div>
+        <nav class="header-actions">
+            <a href="/portal-funcionario" class="btn-secondary">← Voltar ao Portal</a>
+            <button id="btnMeusCursos" class="btn-primary">📚 Meus Cursos</button>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="elearn-main">
+        <!-- Seção de Cursos Disponíveis -->
+        <section class="cursos-section" id="cursosSection">
+            <h2>🚀 Cursos Disponíveis</h2>
+            <div class="cursos-grid" id="cursosGrid">
+                <div class="loading">Carregando cursos...</div>
+            </div>
+        </section>
+
+        <!-- Seção de Meus Cursos -->
+        <section class="meus-cursos-section" id="meusCursosSection" style="display: none;">
+            <h2>📚 Meus Cursos em Andamento</h2>
+            <div class="progresso-grid" id="progressoGrid">
+                <div class="loading">Carregando seus cursos...</div>
+            </div>
+        </section>
+
+        <!-- Seção do Curso -->
+        <section class="curso-section" id="cursoSection" style="display: none;">
+            <div class="curso-header" id="cursoHeader">
+                <button class="btn-voltar" onclick="voltarParaCursos()">← Voltar</button>
+                <h2 id="cursoTitulo">Curso</h2>
+                <div class="curso-info" id="cursoInfo"></div>
+            </div>
+
+            <div class="curso-content">
+                <!-- Módulo de Estudo -->
+                <div class="modulo-estudo" id="moduloEstudo">
+                    <h3>📖 Conteúdo do Curso</h3>
+                    <div class="conteudo-curso" id="conteudoCurso">
+                        <p>Prepare-se para a avaliação! Leia o material e quando estiver pronto, inicie a prova.</p>
+                        <button class="btn-iniciar-prova" onclick="iniciarProva()">🎯 Iniciar Prova</button>
+                    </div>
+                </div>
+
+                <!-- Módulo de Prova -->
+                <div class="modulo-prova" id="moduloProva" style="display: none;">
+                    <h3>📝 Avaliação do Curso</h3>
+                    <div class="prova-info">
+                        <p>Responda as questões abaixo. Você precisa de 70% de acerto para ser aprovado.</p>
+                        <div class="prova-timer" id="provaTimer">Tempo: --:--</div>
+                    </div>
+
+                    <form id="formProva" class="prova-form">
+                        <div id="questoesContainer"></div>
+                        <button type="submit" class="btn-finalizar-prova">✅ Finalizar Prova</button>
+                    </form>
+                </div>
+
+                <!-- Módulo de Resultado -->
+                <div class="modulo-resultado" id="moduloResultado" style="display: none;">
+                    <h3>🎉 Resultado da Prova</h3>
+                    <div class="resultado-content" id="resultadoContent"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../js/elearn.js"></script>
+</body>
+</html>

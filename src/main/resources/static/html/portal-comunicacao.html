@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Comunicação - Sistema de Competências</title>
+    <link rel="stylesheet" href="../css/comunicacao.css">
+</head>
+<body>
+<div class="comunicacao-container">
+    <!-- Header -->
+    <header class="comunicacao-header">
+        <div class="header-content">
+            <div class="header-info">
+                <h1>💬 Portal de Comunicação</h1>
+                <p>Conecte-se com sua equipe e fique por dentro de tudo</p>
+            </div>
+            <nav class="header-actions">
+                <a href="/portal-funcionario" class="btn-secondary">← Voltar ao Portal</a>
+                <div class="user-info" id="userInfo">
+                    <span class="user-avatar">👤</span>
+                    <span id="userName">Carregando...</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Menu de Navegação -->
+    <nav class="comunicacao-nav">
+        <div class="nav-container">
+            <a href="#chat" class="nav-item active" data-tab="chat">
+                <span class="nav-icon">💬</span>
+                <span class="nav-text">Chat Interno</span>
+            </a>
+            <a href="#tickets" class="nav-item" data-tab="tickets">
+                <span class="nav-icon">🆘</span>
+                <span class="nav-text">Pedir Ajuda</span>
+                <span class="nav-badge" id="ticketsCount">0</span>
+            </a>
+            <a href="#mural" class="nav-item" data-tab="mural">
+                <span class="nav-icon">📢</span>
+                <span class="nav-text">Mural de Avisos</span>
+            </a>
+            <a href="#forum" class="nav-item" data-tab="forum">
+                <span class="nav-icon">💭</span>
+                <span class="nav-text">Fórum</span>
+                <span class="nav-badge" id="forumCount">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="comunicacao-main">
+        <!-- Seção Chat -->
+        <section id="chat" class="comunicacao-section active">
+            <div class="section-header">
+                <h2>💬 Chat Interno</h2>
+                <p>Converse em tempo real com seus colegas</p>
+            </div>
+            <div class="chat-container">
+                <div class="chat-sidebar">
+                    <div class="channels-list">
+                        <h3>Canais</h3>
+                        <div class="channel active" data-channel="geral">
+                            <span class="channel-icon">🌐</span>
+                            <span class="channel-name">Geral</span>
+                            <span class="channel-badge">25</span>
+                        </div>
+                        <div class="channel" data-channel="ti">
+                            <span class="channel-icon">💻</span>
+                            <span class="channel-name">TI & Suporte</span>
+                            <span class="channel-badge">8</span>
+                        </div>
+                        <div class="channel" data-channel="rh">
+                            <span class="channel-icon">👥</span>
+                            <span class="channel-name">RH & Benefícios</span>
+                            <span class="channel-badge">12</span>
+                        </div>
+                        <div class="channel" data-channel="vendas">
+                            <span class="channel-icon">💰</span>
+                            <span class="channel-name">Vendas</span>
+                            <span class="channel-badge">15</span>
+                        </div>
+                    </div>
+
+                    <div class="online-users">
+                        <h3>Online Agora</h3>
+                        <div class="user-list">
+                            <div class="user-online">
+                                <span class="user-status"></span>
+                                <span class="user-name">João Silva (TI)</span>
+                            </div>
+                            <div class="user-online">
+                                <span class="user-status"></span>
+                                <span class="user-name">Maria Santos (RH)</span>
+                            </div>
+                            <div class="user-online">
+                                <span class="user-status"></span>
+                                <span class="user-name">Pedro Costa (Vendas)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-main">
+                    <div class="chat-header">
+                        <div class="current-channel">
+                            <span class="channel-icon">🌐</span>
+                            <span class="channel-name">Geral</span>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="btn-icon" title="Buscar mensagens">🔍</button>
+                            <button class="btn-icon" title="Configurações">⚙️</button>
+                        </div>
+                    </div>
+
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Mensagens serão carregadas aqui -->
+                        <div class="message-day">Hoje</div>
+
+                        <div class="message received">
+                            <div class="message-avatar">👤</div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-sender">João Silva (TI)</span>
+                                    <span class="message-time">10:30</span>
+                                </div>
+                                <div class="message-text">
+                                    Bom dia pessoal! Alguém sabe como resetar a senha do sistema?
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="message sent">
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-sender">Você</span>
+                                    <span class="message-time">10:32</span>
+                                </div>
+                                <div class="message-text">
+                                    Oi João! Precisa falar com o suporte técnico. Eles resetam rapidinho!
+                                </div>
+                            </div>
+                            <div class="message-avatar">👤</div>
+                        </div>
+
+                        <div class="message received">
+                            <div class="message-avatar">👤</div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-sender">Maria Santos (RH)</span>
+                                    <span class="message-time">10:35</span>
+                                </div>
+                                <div class="message-text">
+                                    Lembrando que amanhã teremos treinamento sobre o novo sistema de competências!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input">
+                        <div class="input-actions">
+                            <button class="btn-icon" title="Anexar arquivo">📎</button>
+                            <button class="btn-icon" title="Emojis">😊</button>
+                        </div>
+                        <input type="text" id="messageInput" placeholder="Digite sua mensagem..." maxlength="500">
+                        <button id="sendMessage" class="btn-primary">Enviar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Tickets -->
+        <section id="tickets" class="comunicacao-section">
+            <div class="section-header">
+                <h2>🆘 Sistema de Ajuda</h2>
+                <p>Solicite ajuda para problemas técnicos ou dúvidas</p>
+            </div>
+
+            <div class="tickets-container">
+                <div class="tickets-actions">
+                    <button class="btn-primary" onclick="abrirNovoTicket()">
+                        <span class="btn-icon">➕</span>
+                        Novo Ticket
+                    </button>
+                    <div class="tickets-filters">
+                        <select id="filterStatus">
+                            <option value="">Todos os status</option>
+                            <option value="ABERTO">Abertos</option>
+                            <option value="EM_ANDAMENTO">Em Andamento</option>
+                            <option value="RESOLVIDO">Resolvidos</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="tickets-list" id="ticketsList">
+                    <!-- Tickets serão carregados aqui -->
+                    <div class="ticket-card aberto">
+                        <div class="ticket-header">
+                            <span class="ticket-title">Problema com login no sistema</span>
+                            <span class="ticket-status aberto">ABERTO</span>
+                        </div>
+                        <div class="ticket-info">
+                            <span class="ticket-category">💻 Suporte Técnico</span>
+                            <span class="ticket-date">Criado há 2 horas</span>
+                        </div>
+                        <div class="ticket-preview">
+                            Não consigo acessar o sistema com minhas credenciais...
+                        </div>
+                        <div class="ticket-actions">
+                            <button class="btn-secondary">Ver Detalhes</button>
+                        </div>
+                    </div>
+
+                    <div class="ticket-card andamento">
+                        <div class="ticket-header">
+                            <span class="ticket-title">Dúvida sobre benefícios</span>
+                            <span class="ticket-status andamento">EM ANDAMENTO</span>
+                        </div>
+                        <div class="ticket-info">
+                            <span class="ticket-category">👥 RH</span>
+                            <span class="ticket-date">Criado há 1 dia</span>
+                        </div>
+                        <div class="ticket-preview">
+                            Gostaria de saber sobre o plano de saúde...
+                        </div>
+                        <div class="ticket-actions">
+                            <button class="btn-secondary">Ver Detalhes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Mural -->
+        <section id="mural" class="comunicacao-section">
+            <div class="section-header">
+                <h2>📢 Mural de Avisos</h2>
+                <p>Fique por dentro dos comunicados oficiais</p>
+            </div>
+
+            <div class="mural-container">
+                <div class="avisos-list">
+                    <div class="aviso-card importante">
+                        <div class="aviso-header">
+                            <span class="aviso-titulo">🚀 Novo Sistema de Competências</span>
+                            <span class="aviso-data">Hoje, 09:00</span>
+                        </div>
+                        <div class="aviso-conteudo">
+                            <p>Estamos lançando o novo sistema de mapeamento de competências! Todos os funcionários devem completar seu perfil até sexta-feira.</p>
+                        </div>
+                        <div class="aviso-footer">
+                            <span class="aviso-autor">Por: Departamento de RH</span>
+                            <span class="aviso-tag">📋 Obrigatório</span>
+                        </div>
+                    </div>
+
+                    <div class="aviso-card informativo">
+                        <div class="aviso-header">
+                            <span class="aviso-titulo">💡 Dica do Dia: E-Learn</span>
+                            <span class="aviso-data">Ontem, 14:30</span>
+                        </div>
+                        <div class="aviso-conteudo">
+                            <p>Lembrem-se de acessar a plataforma E-Learn para desenvolver novas competências! Cursos disponíveis: Java, React, Python e mais!</p>
+                        </div>
+                        <div class="aviso-footer">
+                            <span class="aviso-autor">Por: Equipe de Treinamento</span>
+                            <span class="aviso-tag">🎓 Desenvolvimento</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Fórum -->
+        <section id="forum" class="comunicacao-section">
+            <div class="section-header">
+                <h2>💭 Fórum de Discussões</h2>
+                <p>Participe de discussões e compartilhe conhecimento</p>
+            </div>
+
+            <div class="forum-container">
+                <div class="forum-actions">
+                    <button class="btn-primary" onclick="criarNovaDiscussao()">
+                        <span class="btn-icon">📝</span>
+                        Nova Discussão
+                    </button>
+                </div>
+
+                <div class="discussoes-list">
+                    <div class="discussao-card">
+                        <div class="discussao-header">
+                            <span class="discussao-titulo">Melhores práticas para código limpo</span>
+                            <span class="discussao-respostas">💬 15 respostas</span>
+                        </div>
+                        <div class="discussao-info">
+                            <span class="discussao-autor">Por: Carlos Developer</span>
+                            <span class="discussao-data">há 2 dias</span>
+                            <span class="discussao-categoria">💻 Desenvolvimento</span>
+                        </div>
+                        <div class="discussao-preview">
+                            Compartilhem suas dicas para manter o código organizado e legível...
+                        </div>
+                    </div>
+
+                    <div class="discussao-card">
+                        <div class="discussao-header">
+                            <span class="discussao-titulo">Como equilibrar trabalho e estudo?</span>
+                            <span class="discussao-respostas">💬 8 respostas</span>
+                        </div>
+                        <div class="discussao-info">
+                            <span class="discussao-autor">Por: Ana Silva</span>
+                            <span class="discussao-data">há 1 dia</span>
+                            <span class="discussao-categoria">👥 Carreira</span>
+                        </div>
+                        <div class="discussao-preview">
+                            Estou fazendo cursos no E-Learn mas tá difícil conciliar com o trabalho...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- Modal Novo Ticket -->
+<div id="modalTicket" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>🆘 Novo Ticket de Ajuda</h3>
+            <button class="btn-close" onclick="fecharModalTicket()">×</button>
+        </div>
+        <form id="formTicket" class="modal-form">
+            <div class="form-group">
+                <label for="ticketCategoria">Categoria</label>
+                <select id="ticketCategoria" required>
+                    <option value="">Selecione uma categoria</option>
+                    <option value="TECNICO">💻 Suporte Técnico</option>
+                    <option value="RH">👥 RH & Benefícios</option>
+                    <option value="FINANCEIRO">💰 Financeiro</option>
+                    <option value="OUTRO">🔧 Outro</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="ticketTitulo">Título</label>
+                <input type="text" id="ticketTitulo" placeholder="Descreva brevemente o problema..." required>
+            </div>
+            <div class="form-group">
+                <label for="ticketDescricao">Descrição Detalhada</label>
+                <textarea id="ticketDescricao" placeholder="Descreva com detalhes o que está acontecendo..." rows="5" required></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn-secondary" onclick="fecharModalTicket()">Cancelar</button>
+                <button type="submit" class="btn-primary">Enviar Ticket</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="../js/comunicacao.js"></script>
+<script src="../js/chat.js"></script>
+<script src="../js/tickets.js"></script>
+<script src="../js/forum.js"></script>
+</body>
+</html>
